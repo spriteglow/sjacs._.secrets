@@ -80,3 +80,4 @@ npx wrangler pages dev . --d1 DB
 - 投稿內容喺版主頁用 textContent 顯示，唔會俾人注入 script（XSS）。
 - 相片有限制格式（JPEG/PNG/WebP）同大小（壓縮後約 675KB 上限）。
 
+
