@@ -1,0 +1,17 @@
+# SJACS Secrets — Cloudflare Pages config
+# If you connect this repo in the Cloudflare dashboard, most of this is
+# handled for you. The important parts are the D1 binding named DB and
+# the ADMIN_PASSCODE environment variable (set in the dashboard, NOT here).
+
+name = "sjacs-secrets"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sjacs-secrets-db"
+# ⚠️ REPLACE_ME: paste your real D1 database_id here after creating the
+# database (Cloudflare dashboard → Storage & Databases → D1 → your DB →
+# Settings shows the ID). Or bind it in the dashboard instead:
+# Pages project → Settings → Bindings → D1 database → variable name: DB.
+database_id = "REPLACE_ME_WITH_YOUR_D1_DATABASE_ID"

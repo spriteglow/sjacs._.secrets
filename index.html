@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SJACS Secrets 投稿</title>
+<meta name="description" content="SJACS Secrets 匿名投稿平台 — 投稿、即時預覽、查詢審批進度">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- 主頁 -->
+  <section class="view" id="view-home">
+    <div class="home-hero">
+      <h1 class="logo">SJACS<br>SECRETS</h1>
+      <p class="handle">@sjacs._.secrets</p>
+      <p class="tagline">匿名投稿 · 即時預覽 · 查進度</p>
+    </div>
+    <nav class="home-buttons">
+      <button class="btn btn-primary" data-go="submit">投稿</button>
+      <button class="btn" data-go="check">查詢進度</button>
+      <button class="btn" data-go="rules">投稿規則</button>
+    </nav>
+    <button class="admin-entry" data-go="admin">版主入口</button>
+  </section>
+
+  <!-- 投稿 -->
+  <section class="view hidden" id="view-submit">
+    <header class="bar">
+      <button class="back" data-go="home">← 返回</button>
+      <h2>投稿</h2>
+    </header>
+
+    <div class="preview-wrap">
+      <div class="preview" id="preview" aria-label="Instagram 貼文預覽"></div>
+      <div class="preview-nav">
+        <button id="prev-page" aria-label="上一頁">‹</button>
+        <span id="page-label"></span>
+        <button id="next-page" aria-label="下一頁">›</button>
+      </div>
+      <p class="hint" id="photo-hint" hidden>拖動相片調整位置，用下面滑桿縮放</p>
+      <label class="zoom-row" id="zoom-row" hidden>
+        縮放 <input type="range" id="photo-zoom" min="1" max="3" step="0.01" value="1">
+      </label>
+    </div>
+
+    <form id="submit-form" novalidate>
+      <fieldset>
+        <legend>身份係咩？ <span class="req">*</span></legend>
+        <label class="choice"><input type="radio" name="identity" value="Form 1 ~ 3"> Form 1 ~ 3</label>
+        <label class="choice"><input type="radio" name="identity" value="Form 4 ~ 6"> Form 4 ~ 6</label>
+        <label class="choice"><input type="radio" name="identity" value="Staff"> Staff</label>
+      </fieldset>
+
+      <label class="field">標題 <span class="req">*</span>
+        <input type="text" id="f-title" maxlength="100" placeholder="寫個標題…" autocomplete="off">
+      </label>
+
+      <label class="field">內文（如沒有可留空）
+        <textarea id="f-body" maxlength="2000" rows="4" placeholder="想講嘅嘢寫喺度…"></textarea>
+      </label>
+
+      <label class="field">相片封面（可選，會代替文字封面）
+        <input type="file" id="f-photo" accept="image/*">
+      </label>
+      <button type="button" class="btn btn-small hidden" id="remove-photo">移除相片</button>
+
+      <fieldset>
+        <legend>是否需要在 Threads 上一同投稿？</legend>
+        <label class="choice"><input type="radio" name="threads" value="yes"> 是</label>
+        <label class="choice"><input type="radio" name="threads" value="no" checked> 否</label>
+      </fieldset>
+
+      <p class="error" id="submit-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary" id="submit-btn">提交投稿</button>
+      <p class="hint">完全匿名，不會收集任何個人資料。提交前請先看投稿規則。</p>
+    </form>
+
+    <div class="success hidden" id="submit-success">
+      <h3>投稿成功 🎉</h3>
+      <p>你的投稿編號係：</p>
+      <p class="code" id="success-code"></p>
+      <button class="btn" id="copy-code">複製編號</button>
+      <p class="warn">⚠️ 請截圖或記低這個編號！之後查詢進度、撤回投稿都要用它，唔見咗就搵唔返。</p>
+      <button class="btn btn-primary" data-go="home">返回主頁</button>
+    </div>
+  </section>
+
+  <!-- 查詢進度 -->
+  <section class="view hidden" id="view-check">
+    <header class="bar">
+      <button class="back" data-go="home">← 返回</button>
+      <h2>查詢進度</h2>
+    </header>
+    <form id="check-form">
+      <label class="field">投稿編號（6 位）
+        <input type="text" id="check-code" maxlength="6" placeholder="例如 AB3K9X"
+               autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </label>
+      <p class="error" id="check-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary">查詢</button>
+    </form>
+    <div class="status-card hidden" id="status-card">
+      <p class="status-big" id="status-big"></p>
+      <p id="status-detail"></p>
+      <button class="btn btn-danger hidden" id="withdraw-btn">撤回投稿</button>
+    </div>
+  </section>
+
+  <!-- 投稿規則 -->
+  <section class="view hidden" id="view-rules">
+    <header class="bar">
+      <button class="back" data-go="home">← 返回</button>
+      <h2>投稿規則</h2>
+    </header>
+    <ul class="rules">
+      <li>完全匿名：平台不會收集或保存投稿者的任何個人資料。</li>
+      <li>禁止欺凌、辱罵、起底；不要寫出任何人的全名、電話、地址或其他個人資料。</li>
+      <li>相片請勿包含其他同學的樣貌（除非已得到對方同意）。</li>
+      <li>投稿內容不代表學校或本台立場。</li>
+      <li>版主有權修改用字、拒絕投稿，或不作解釋地不予刊登。</li>
+      <li>投稿會定期審核，請耐心等候；可用投稿編號查詢進度。</li>
+    </ul>
+  </section>
+
+  <!-- 版主 -->
+  <section class="view hidden" id="view-admin">
+    <header class="bar">
+      <button class="back" data-go="home">← 返回</button>
+      <h2>版主審批</h2>
+    </header>
+    <form id="admin-login">
+      <label class="field">版主密碼
+        <input type="password" id="admin-passcode" autocomplete="current-password">
+      </label>
+      <p class="error" id="admin-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary">登入</button>
+    </form>
+    <div class="hidden" id="admin-panel">
+      <button class="btn btn-small" id="admin-refresh">重新整理</button>
+      <div id="admin-list"></div>
+    </div>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
